@@ -5,6 +5,8 @@ from .forms import RegisterForm, LoginForm
 # Create your views here.
 
 def register_view(request):
+    if request.user.is_authenticated:
+        return redirect('home')
     if request.method == 'POST':
         form = RegisterForm(request.POST)
         if form.is_valid():
@@ -17,6 +19,8 @@ def register_view(request):
 
 
 def login_view(request):
+    if request.user.is_authenticated:
+        return redirect('home')
     if request.method == 'POST':
         form = LoginForm(data=request.POST)
         if form.is_valid():
@@ -29,3 +33,7 @@ def login_view(request):
 
 def home_view(request):
     return render(request, 'home.html')
+
+def logout_view(request):
+    logout(request)
+    return redirect('login')
